@@ -1,0 +1,67 @@
+{
+    "name": "milpa/filtered-queries",
+    "description": "Zero-ORM filtered queries, sorting, pagination, reusable QuerySpec composition, and natural-key uniqueness for Milpa entities over milpa/data RepositoryInterface.",
+    "keywords": [
+        "php",
+        "milpa",
+        "framework",
+        "query",
+        "specification",
+        "pagination",
+        "uniqueness",
+        "capability"
+    ],
+    "type": "milpa-capability",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/getmilpa/filtered-queries",
+    "authors": [
+        {
+            "name": "Rodrigo Vicente - TeamX Agency",
+            "homepage": "https://x.com/rodrigoteamx"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "milpa/data": ">=0.3 <1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "milpa/core": ">=0.14 <1.0",
+        "phpstan/phpdoc-parser": "^2.3",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Milpa\\FilteredQueries\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Milpa\\FilteredQueries\\Tests\\": "tests/",
+            "Milpa\\Docs\\": "vendor/milpa/core/tools/gen-docs/"
+        }
+    },
+    "extra": {
+        "milpa": {
+            "capability": {
+                "id": "filtered-queries",
+                "title": "Zero-ORM filtered queries, sorting, pagination, and natural-key uniqueness over milpa/data",
+                "unlocks": [
+                    "Milpa\\FilteredQueries\\EntityQuery",
+                    "Milpa\\FilteredQueries\\QuerySpec",
+                    "Milpa\\FilteredQueries\\UniqueIndex"
+                ],
+                "provides": [
+                    "data.filtered-queries",
+                    "data.unique-index"
+                ],
+                "briefing": "Composer library milpa/filtered-queries is installed and autoloaded (do NOT add to plugin requires; no contract reads needed). Query any milpa/data RepositoryInterface<T> with immutable Milpa\\FilteredQueries\\EntityQuery::of($repo): whereEq, whereNot, whereIn, whereNotIn, whereGt, whereGte, whereLt, whereLte, whereBetween, whereContains, whereStartsWith, whereEndsWith, whereNull, whereNotNull, where($fn), orderBy($field, SortDirection::Desc), limit($n), offset($n), matching($spec); terminate with get(), first(), count(), exists(), paginate($limit, $offset) (->items, ->total, ->hasMore), or groupBy($field). Reusable specs: Milpa\\FilteredQueries\\QuerySpec::create()->...->merge($other). Natural-key lookup and uniqueness: $idx = Milpa\\FilteredQueries\\UniqueIndex::onField($repo, '<field>'); $idx->find($key), $idx->exists($key, $exceptId), $res = $idx->assertAvailable($key, $exceptId) ($res->ok, $res->existing, $res->toResponse()).",
+                "contracts": {
+                    "data.filtered-queries": "Milpa\\FilteredQueries\\EntityQuery",
+                    "data.unique-index": "Milpa\\FilteredQueries\\UniqueIndex"
+                }
+            }
+        }
+    }
+}
