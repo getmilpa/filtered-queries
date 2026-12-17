@@ -128,4 +128,17 @@ final class UniqueIndexTest extends TestCase
         $this->expectException(FilteredQueryException::class);
         $index->assertAvailable('   ');
     }
+
+    public function testUtf8CaseFoldingNormalizesAndMatchesAccentedKeys(): void
+    {
+        $repo = $this->seedRepository();
+        $repo->save(new RecordEntity(10, 'ÁRBOL', 'Árbol Principal', 'open', 1, '2026-01-10'));
+
+        $index = UniqueIndex::onField($repo, 'code');
+
+        self::assertSame('árbol', $index->normalize('  ÁRBOL  '));
+        self::assertSame(10, $index->find('árbol')?->id);
+        self::assertTrue($index->exists('ÁrBoL'));
+        self::assertFalse($index->assertAvailable('árbol')->ok);
+    }
 }
