@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1](https://github.com/getmilpa/filtered-queries/compare/v0.1.0...v0.1.1) (2026-12-17)
+
+### Bug Fixes
+
+* Require `symfony/polyfill-mbstring` so UTF-8 case folding in `QuerySpec` and `UniqueIndex` works on minimal PHP runtimes without `ext-mbstring`.
+
 ## 0.1.0 (2026-12-14)
 
 

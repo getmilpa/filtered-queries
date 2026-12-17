@@ -106,6 +106,13 @@ final class QuerySpecTest extends TestCase
         self::assertSame([2], array_map(static fn (RecordEntity $e): int|string|null => $e->id(), QuerySpec::create()->whereEndsWith('name', 'TWO')->apply($entities)));
         self::assertSame([2], array_map(static fn (RecordEntity $e): int|string|null => $e->id(), QuerySpec::create()->whereEndsWith('name', 'Two', caseSensitive: true)->apply($entities)));
         self::assertSame([], QuerySpec::create()->whereEndsWith('owner', 'e')->apply([$entities[1]]));
+
+        $utf8Entities = [
+            new RecordEntity(10, 'U-10', 'ÁRBOL DE CAFÉ', 'open', 1, '2026-01-10'),
+        ];
+        self::assertSame([10], array_map(static fn (RecordEntity $e): int|string|null => $e->id(), QuerySpec::create()->whereContains('name', 'árbol')->apply($utf8Entities)));
+        self::assertSame([10], array_map(static fn (RecordEntity $e): int|string|null => $e->id(), QuerySpec::create()->whereStartsWith('name', 'árbol')->apply($utf8Entities)));
+        self::assertSame([10], array_map(static fn (RecordEntity $e): int|string|null => $e->id(), QuerySpec::create()->whereEndsWith('name', 'café')->apply($utf8Entities)));
     }
 
     public function testNullCustomPredicateAndMatchesSingleEntity(): void
